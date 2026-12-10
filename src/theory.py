@@ -22,6 +22,14 @@ def squeezed_variances(r):
     return np.exp(-2 * np.asarray(r)), np.exp(2 * np.asarray(r))
 
 
+def squeezing_db(r):
+    """Injected squeezing level 10 log10(e^{2r}) = 20 r log10(e), in dB.
+
+    derivations.md Sec. 1 (conventions table).
+    """
+    return 20 * np.log10(np.e) * np.asarray(r)
+
+
 def quadrature_variance(r, phi, zeta):
     """Variance of the quadrature at angle zeta for squeeze phase phi.
 

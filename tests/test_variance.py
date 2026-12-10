@@ -17,11 +17,6 @@ def argmin_r(func):
     return res.x
 
 
-def db(r):
-    """Injected squeezing level in dB."""
-    return 20 * r * np.log10(np.e)
-
-
 def test_no_squeezing():
     eta, theta, d0 = np.meshgrid([0.0, *ETA_GRID], THETA_GRID, DELTA0_GRID)
     np.testing.assert_allclose(theory.mean_variance(0.0, eta, theta, d0), 1.0, rtol=1e-14)
@@ -68,6 +63,16 @@ def test_small_jitter_limit():
     rel = (theory.mean_variance_small_theta(r, eta, theta) - exact) / exact
     assert np.all(rel >= 0)
     assert np.all(rel <= 1.1 * theta**2)
+
+
+def test_squeezing_db():
+    """Sec. 1: 10 log10(e^{2r}) ~ 8.686 r dB, so r = ln(10) / 2 is exactly 10 dB."""
+    assert theory.squeezing_db(0.0) == 0.0
+    assert theory.squeezing_db(np.log(10) / 2) == pytest.approx(10.0, rel=1e-14)
+    assert round(float(theory.squeezing_db(1.0)), 3) == 8.686
+    v_sq, v_anti = theory.squeezed_variances(R_GRID)
+    np.testing.assert_allclose(theory.squeezing_db(R_GRID), -10 * np.log10(v_sq), atol=1e-12)
+    np.testing.assert_allclose(theory.squeezing_db(R_GRID), 10 * np.log10(v_anti), atol=1e-12)
 
 
 def test_minimum_uncertainty():
@@ -126,7 +131,7 @@ def test_worked_examples_sec8(theta_mrad, eta, r, inj_db, vmin, obs_db, vmin_sma
     theta = theta_mrad * 1e-3
     v = theory.v_min(eta, theta)
     assert round(float(theory.r_opt(theta)), 4) == r
-    assert round(float(db(theory.r_opt(theta))), 2) == inj_db
+    assert round(float(theory.squeezing_db(theory.r_opt(theta))), 2) == inj_db
     assert round(float(v), 5) == vmin
     assert round(float(-10 * np.log10(v)), 2) == obs_db
     assert round(1 - eta + 2 * eta * theta, 5) == vmin_small
@@ -145,7 +150,7 @@ def test_worked_examples_sec8(theta_mrad, eta, r, inj_db, vmin, obs_db, vmin_sma
 def test_worked_examples_sec8_1(d0_mrad, r, inj_db, v1, obs1, v07, obs07, v_small):
     theta, d0 = 0.020, d0_mrad * 1e-3
     assert round(float(theory.r_opt(theta, d0)), 4) == r
-    assert round(float(db(theory.r_opt(theta, d0))), 2) == inj_db
+    assert round(float(theory.squeezing_db(theory.r_opt(theta, d0))), 2) == inj_db
     for eta, v_ref, obs_ref in ((1.0, v1, obs1), (0.7, v07, obs07)):
         v = theory.v_min(eta, theta, d0)
         assert round(float(v), 5) == v_ref

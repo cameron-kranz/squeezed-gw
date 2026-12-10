@@ -406,7 +406,7 @@ $s = 1$ puts all loss at injection (most pessimistic for FDS at low frequency); 
 **Decision:** every result, table and plot uses $s = 0.5$, i.e. $\eta_{\text{inj}} = \eta_{\text{ro}} = \sqrt\eta$. The brackets $s = 1$ and $s = 0$ appear only as shaded bands on the low-frequency FDS and FIS plots. Reasons:
 1. **It matches the measured budget.** In Ganapathy et al. (2023) the expected losses are split almost evenly, with $s = \ln\eta_{\text{inj}}/\ln(\eta_{\text{inj}}\eta_{\text{ro}})$ equal to 0.48 at H1 (injection 0.916, readout 0.91) and 0.58 at L1 (0.918, 0.94). $s = 0.5$ sits in that range and isn't tuned to either detector.
 2. **Nothing favours one side for the unexplained loss.** Ganapathy et al. attribute the 10–25% they couldn't account for to mode mismatch and misalignment between the squeezed field, the interferometer cavities and the output mode cleaner, which touches both sides.
-3. **Most results don't depend on it.** Above the $\mathcal K = 1$ frequency, $\eta_{\text{eff}} \to \eta$ for any $s$ (9.6b), so $s$ only changes the FDS and FIS curves below about 100 Hz, and the brackets show that range.
+3. **Most results don't depend on it.** Above the $\mathcal K = 1$ frequency, $\eta_{\text{eff}} \to \eta$ for any $s$ (9.6b), so $s$ changes the *improvement* (9.7) only below about 100 Hz, and the brackets show that range. The absolute $\sqrt{S_h}$ does depend on $s$ at high frequency, where it scales as $1/\sqrt{\eta_{\text{ro}}}$ at fixed total $\eta$, because readout loss attenuates the signal: for $\eta = 0.7$ it is a factor $1/\sqrt{0.7} = 1.195$ higher at $s = 0$ than at $s = 1$. The unsqueezed reference (9.6a) scales the same way, so the factor cancels in the improvement.
 4. **It's simple to state.** Equal efficiencies on both sides is one sentence in the report.
 
 **Size of the effect** (FDS, $r = 1.7533$, $\theta = 0$, total $\eta = 0.7$; improvement (9.7) in dB, computed in Python):
@@ -554,6 +554,7 @@ Suggested names. Claude Code can rename them, but update this table if it does.
 
 | Eq. | Quantity | Function in `src/` |
 |---|---|---|
+| Sec. 1 | injected squeezing level in dB | `theory.squeezing_db(r)` |
 | (2.1) | squeezed variances | `theory.squeezed_variances(r)` |
 | (2.2) | variance for general squeeze phase | `theory.quadrature_variance(r, phi, zeta)` |
 | (3.2) | loss | `theory.apply_loss(V, eta)` |
