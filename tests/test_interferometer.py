@@ -32,8 +32,9 @@ def test_parameter_values():
     assert theory.i_sql(PARAMS) == pytest.approx(1.41e4, rel=5e-3)
     assert theory.mirror_transmissivity(PARAMS) == pytest.approx(0.0335, abs=5e-5)
     assert theory.arm_power(PARAMS) == pytest.approx(840e3, rel=5e-3)
-    # sqrt(8 hbar / 40 kg) / (2 pi 100 rad/s * 4000 m), evaluated by hand
-    assert theory.h_sql(2 * np.pi * 100, PARAMS) == pytest.approx(1.8273e-24, rel=1e-4)
+    # sqrt(8 hbar / 40 kg) / (2 pi 100 rad/s * 4000 m), evaluated separately.
+    # abs=0: approx's default absolute tolerance (1e-12) would accept anything here.
+    assert theory.h_sql(2 * np.pi * 100, PARAMS) == pytest.approx(1.8273e-24, rel=1e-4, abs=0)
 
 
 @pytest.mark.parametrize("mode", MODES)
