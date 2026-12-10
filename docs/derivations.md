@@ -485,6 +485,7 @@ Every row becomes one pytest in `tests/`.
 | 16 | Limits of $\eta_{\text{eff}}$ on the $(\eta, s)$ grid | $\eta_{\text{eff}}(5\text{ kHz}) = \eta_{\text{inj}}\eta_{\text{ro}}$ to relative $10^{-6}$; $\eta_{\text{eff}}(10\text{ Hz}) = \eta_{\text{inj}}$ to relative $10^{-4}$ (actual maximum $2.6\times10^{-5}$) | (9.6b) | `test_eta_eff_limits` |
 | 17 | Static offset | (6.4) at $\delta_0 = 0$ equals (6.2); numerical argmin of (6.4) matches (8.4) to $10^{-4}$; $r_{\text{opt}}$ decreases as $\delta_0$ grows | (6.4), (8.4), (8.5) | `test_static_offset` |
 | 18 | Loss split validity | for $s \in \{0, 0.5, 1\}$ and every $\eta$ on the grid, $0 < \eta_{\text{inj}}, \eta_{\text{ro}} \le 1$; $\eta = 1$ gives both $= 1$; $S_h > 0$ on the full $(r, \eta, \theta, s, f)$ grid; `strain_psd` raises `ValueError` if either efficiency is outside $(0, 1]$ | (9.6c) | `test_loss_split_valid` |
+| 19 | Independent propagation of the $2\times2$ input covariance matrix: average $R(\lambda+\delta)\,\mathrm{diag}(e^{-2r}, e^{2r})\,R^T$ over $\delta \sim \mathcal N(\delta_0, \theta^2)$ by Gauss–Hermite quadrature (not with $e^{-2\theta^2}$), then injection loss, $a_2 - \mathcal K a_1$, readout loss; FIS and FDS, $\theta \in \{0, 20, 50, 300\}$ mrad, $\delta_0 \in \{0, 30\}$ mrad | equals $S_h$ from (9.6), relative $10^{-10}$ | (9.6) | `test_covariance_propagation` |
 
 ---
 
@@ -560,15 +561,17 @@ Suggested names. Claude Code can rename them, but update this table if it does.
 | (6.2), (6.4), (6.5) | jitter-averaged variance (with optional offset), coded in the stable form (6.5) | `theory.mean_variance(r, eta, theta, delta0=0.0)` |
 | (7.1) | small-jitter approximation | `theory.mean_variance_small_theta(r, eta, theta)` |
 | (8.1), (8.2), (8.4), (8.5) | optimum (with optional offset) | `theory.r_opt(theta, delta0=0.0)`, `theory.v_min(eta, theta, delta0=0.0)` |
-| (9.1) | $h_{\text{SQL}}$ | `ifo.h_sql(Omega, params)` |
-| (9.2) | $\mathcal K$, $I_{\text{SQL}}$ | `ifo.kappa(Omega, params)`, `ifo.i_sql(params)` |
-| (9.3) | $\Phi$ | `ifo.phi(Omega, params)` |
-| (9.4), (9.6a) | unsqueezed noise ((9.4) is `eta_ro=1`) | `ifo.strain_psd_unsqueezed(Omega, params, eta_ro=1.0)` |
-| (9.6) | noise with squeezing, split loss, jitter, offset; raises `ValueError` unless $0 < \eta_{\text{inj}}, \eta_{\text{ro}} \le 1$ | `ifo.strain_psd(Omega, params, r, eta_inj, eta_ro, theta, delta0=0.0, mode="FIS"\|"FDS")` |
-| (9.6b) | effective efficiency | `ifo.eta_eff(Omega, params, eta_inj, eta_ro)` |
-| (9.6c) | loss split | `ifo.loss_split(eta, s=0.5)` → `(eta_inj, eta_ro)` |
-| (9.7) | improvement in dB | `ifo.improvement_db(...)` |
+| (9.1) | $h_{\text{SQL}}$ | `theory.h_sql(Omega, params)` |
+| (9.2) | $\mathcal K$, $I_{\text{SQL}}$ | `theory.kappa(Omega, params)`, `theory.i_sql(params)` |
+| Sec. 10 | implied $T$, arm circulating power | `theory.mirror_transmissivity(params)`, `theory.arm_power(params)` |
+| (9.3) | $\Phi$ | `theory.phi(Omega, params)` |
+| (9.4), (9.6a) | unsqueezed noise ((9.4) is `eta_ro=1`) | `theory.strain_psd_unsqueezed(Omega, params, eta_ro=1.0)` |
+| (9.6) | noise with squeezing, split loss, jitter, offset; raises `ValueError` unless $0 < \eta_{\text{inj}}, \eta_{\text{ro}} \le 1$ | `theory.strain_psd(Omega, params, r, eta_inj, eta_ro, theta, delta0=0.0, mode="FIS"\|"FDS")` |
+| (9.6b) | effective efficiency | `theory.eta_eff(Omega, params, eta_inj, eta_ro)` |
+| (9.6c) | loss split | `theory.loss_split(eta, s=0.5)` → `(eta_inj, eta_ro)` |
+| (9.7) | improvement in dB | `theory.improvement_db(S_reference, S)` |
 | Sec. 12 | Monte Carlo, returns $(\hat V, \hat\sigma_{\hat V})$ using (12.2) | `montecarlo.sample_variance(r, eta, theta, N, rng, delta0=0.0)` |
+| Sec. 12 | Monte Carlo over a grid, one child stream per point | `montecarlo.run_grid(r, eta, theta, N, seed)` |
 | Sec. 10 | parameters + seed | `config.py` |
 
 ---
