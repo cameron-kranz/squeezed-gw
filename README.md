@@ -18,18 +18,13 @@ and an equation-to-code map (Sec. 14).
 | Needed for | Software | Version used |
 |---|---|---|
 | Code, figures, tests | Python | 3.14 (tested with 3.14.4) |
-| | numpy, scipy, matplotlib, pytest | pinned in [`requirements.txt`](requirements.txt) |
+| | numpy 2.5.5, scipy 1.18.1, matplotlib 3.11.2, pytest 9.2.0 | pinned in [`requirements.txt`](requirements.txt) |
 | Report PDF only | MiKTeX (provides `latexmk`, `pdflatex`, `bibtex`, REVTeX 4.2) | 25.12 |
 | | Perl (needed by `latexmk`; on Windows, e.g. Strawberry Perl) | 5.x |
 
-`requirements.txt` pins:
-
-```
-numpy==2.5.5
-scipy==1.18.1
-pytest==9.2.0
-matplotlib==3.11.2
-```
+`requirements.txt` pins the direct dependencies and every transitive one, so a fresh
+install reproduces the tested environment exactly. This matters for byte-identical
+figures, because fonttools controls font embedding in the PDFs.
 
 **No input data is needed.** Every result is computed from the parameters in
 `src/config.py`.
@@ -74,17 +69,16 @@ minutes on a slower one. Nearly all of it is the Monte Carlo grid
 Monte Carlo disagrees with the analytic variance. Output is deterministic: rerunning
 gives byte-identical files.
 
-To confirm a run reproduced the submitted results, compare with the committed files.
-Use this command, which ignores line endings:
+To confirm that a run reproduced the submitted results, compare it with the committed
+files:
 
 ```
-git diff --ignore-cr-at-eol --stat
+git status --short
 ```
 
-It prints nothing when the results match. Plain `git status` may still list
-`results/summary.json` and `report/numbers.tex` as modified on Windows. With Git's
-default `core.autocrlf=true`, checkout gives them CRLF line endings and the scripts write
-LF. The content is identical.
+It prints nothing when every regenerated file matches. `.gitattributes` makes Git check
+out text files with LF line endings, as the scripts write them, so this check also works
+on Windows.
 
 **Report numbers only (about a second):**
 
@@ -189,7 +183,8 @@ report/
   numbers.tex           Generated LaTeX macros (do not edit)
   refs.bib              Bibliography
   latexmkrc             latexmk configuration
-requirements.txt        Pinned Python dependencies
+requirements.txt        Pinned Python dependencies (direct and transitive)
+.gitattributes          LF line endings for text files
 pytest.ini              pytest configuration (test path, slow marker)
 ```
 

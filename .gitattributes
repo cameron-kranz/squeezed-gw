@@ -1,0 +1,4 @@
+# Store and check out text files with LF on every platform, so regenerated outputs
+# (written with LF by the scripts) match the committed files byte for byte.
+* text=auto eol=lf
+*.pdf binary
