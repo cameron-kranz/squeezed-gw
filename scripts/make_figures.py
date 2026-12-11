@@ -27,6 +27,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.optimize import brentq
 
+from scripts import make_numbers  # noqa: E402
 from src import montecarlo, theory
 from src.config import (
     DELTA0_GRID,
@@ -328,10 +329,27 @@ def strain_rows():
     return rows
 
 
-def fis_crossover(theta):
+def fis_crossover(theta, eta=ETA_REF, s=LOSS_SPLIT):
     """Frequency above which FIS lowers the noise. Independent of eta and s, by (9.6b)."""
-    f = brentq(lambda f: strain_case(f, "FIS", ETA_REF, theta)[1], 50.0, 1000.0, xtol=1e-9)
-    return {"f_hz": f, "r": R_REF, "eta": ETA_REF, "s": LOSS_SPLIT, "theta_mrad": theta * 1e3}
+    f = brentq(lambda f: strain_case(f, "FIS", eta, theta, s)[1], 50.0, 1000.0, xtol=1e-9)
+    return {"f_hz": f, "r": R_REF, "eta": float(eta), "s": float(s), "theta_mrad": theta * 1e3}
+
+
+def fis_crossover_invariance(theta):
+    """The crossover for every eta on the grid and s in {0, 0.5, 1}: its spread should be ~0."""
+    rows = [fis_crossover(theta, eta, s) for eta in ETA_GRID for s in (0.0, 0.5, 1.0)]
+    f = [row["f_hz"] for row in rows]
+    return {"theta_mrad": theta * 1e3, "f_hz_min": min(f), "f_hz_max": max(f),
+            "f_hz_spread": max(f) - min(f), "cases": rows}
+
+
+def loss_split_spread(f_hz, theta):
+    """Improvement (dB) with all loss at readout (s = 0) minus all at injection (s = 1), Fig. 2 case."""
+    out = {"f_hz": f_hz, "eta": ETA_REF, "theta_mrad": theta * 1e3}
+    for mode in ("FIS", "FDS"):
+        g0, g1 = (float(strain_case(f_hz, mode, ETA_REF, theta, s)[1]) for s in (0.0, 1.0))
+        out[mode] = {"improvement_db_s0": g0, "improvement_db_s1": g1, "spread_db": g0 - g1}
+    return out
 
 
 def o4_row(values):
@@ -404,6 +422,8 @@ def build_summary(mc):
             "h_sql_per_rtHz": theory.h_sql(2 * np.pi * F_TABLE, PARAMS).tolist(),
             "kappa_unity_hz": unity,
             "fis_crossover": [fis_crossover(theta) for theta in (0.0, THETA_REF)],
+            "fis_crossover_invariance": fis_crossover_invariance(THETA_REF),
+            "loss_split_spread_10hz": loss_split_spread(10.0, THETA_REF),
             "cases": strain_rows(),
         },
         "monte_carlo": monte_carlo_summary(mc),
@@ -426,6 +446,7 @@ def main():
         json.dump(summary, file, indent=2, allow_nan=False)
         file.write("\n")
     print(f"wrote {SUMMARY.relative_to(ROOT)}")
+    make_numbers.main()
     if not summary["monte_carlo"]["passed"]:
         sys.exit("Monte Carlo check FAILED: see monte_carlo in results/summary.json")
 

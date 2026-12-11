@@ -1,0 +1,285 @@
+\documentclass[reprint,aps,prd,amsmath,amssymb,nofootinbib,superscriptaddress]{revtex4-2}
+
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\graphicspath{{../figures/}}
+
+% Every result number in the text is a macro generated from results/summary.json
+% by scripts/make_numbers.py. Do not type result numbers by hand.
+\input{numbers}
+
+\newcommand{\mean}[1]{\langle #1\rangle}
+
+\begin{document}
+
+\title{How optical loss and phase jitter limit squeezed-light enhancement\\
+in a gravitational-wave interferometer}
+
+\author{Cameron Kranz}
+\author{Second Author}
+\affiliation{EECE 580B Quantum Sensing and Measurement, Binghamton University}
+
+\date{\today}
+
+\begin{abstract}
+Squeezed vacuum injected into the dark port of an interferometer lowers its quantum
+shot noise, but the gain is capped by optical loss $\eta$ and by jitter $\theta_{\rm rms}$ of the
+squeeze angle. We derive the jitter-averaged quadrature variance in closed form and show
+that it has a finite optimum $r_{\rm opt} = \tfrac14\ln\coth\theta_{\rm rms}^2$ that does not depend on
+$\eta$. For $\theta_{\rm rms} = \FigTheta$~mrad the optimum is \InjThirty~dB of injected squeezing,
+which yields \RedThirtyEtaOne~dB of observed noise reduction without loss and
+\RedThirtyEtaSeven~dB at $\eta = \FigEta$. Carried into a Michelson interferometer with
+Fabry--P\'erot arms (Kimble \emph{et al.}), the same result holds frequency by frequency with
+a frequency-dependent effective efficiency. A Monte Carlo simulation of the Gaussian phase-space
+dynamics agrees with the analytic variance on all \McPoints\ grid points.
+\end{abstract}
+
+\maketitle
+
+% ---------------------------------------------------------------------------
+\section{Question and motivation}
+
+Above about $100$~Hz, ground-based gravitational-wave detectors are limited by
+quantum shot noise. Caves showed that this noise comes from vacuum fluctuations entering
+the dark port, and that injecting squeezed vacuum there lowers it without raising the
+laser power~\cite{Caves1981}. LIGO demonstrated the effect in 2011~\cite{Aasi2013} and has
+used squeezing in every observing run since O3~\cite{Tse2019}. O4 added frequency-dependent
+squeezing~\cite{Ganapathy2023}. In practice the benefit is set less by how strongly the
+squeezer squeezes than by how much of the squeezing survives: loss mixes in fresh vacuum,
+and phase noise rotates the large anti-squeezed quadrature into the readout.
+
+\emph{Question.} How do the total optical efficiency $\eta$ and the rms squeeze-angle jitter
+$\theta_{\rm rms}$ limit the strain-sensitivity gain from squeezed-vacuum injection, and is there an
+optimal squeeze factor $r$? We compute the jitter-averaged readout variance
+$\mean{V}(r,\eta,\theta_{\rm rms})$ and the quantum-limited strain noise $\sqrt{S_h(f)}$ for
+$0\le r\le 3$ ($0$--$26$~dB), $\eta\in\{0.5,0.7,0.9,1\}$, $\theta_{\rm rms}\in\{0,10,20,30,50\}$~mrad and
+$10~\text{Hz}\le f\le 5~\text{kHz}$.
+
+% ---------------------------------------------------------------------------
+\section{Theory and method}
+
+\emph{Conventions.} Quadratures $\hat X = \hat a + \hat a^\dagger$,
+$\hat P = -i(\hat a - \hat a^\dagger)$, so vacuum has unit variance (shot-noise units).
+The squeeze operator $\hat S(r) = \exp[\tfrac{r}{2}(\hat a^2 - \hat a^{\dagger2})]$
+gives, via the Hadamard lemma, the Bogoliubov map
+$\hat S^\dagger\hat a\hat S = \hat a\cosh r - \hat a^\dagger\sinh r$, hence
+$\hat S^\dagger\hat X\hat S = e^{-r}\hat X$, $\hat S^\dagger\hat P\hat S = e^{r}\hat P$, and
+\begin{equation}
+V_X = e^{-2r},\qquad V_P = e^{2r},\qquad \mathrm{Cov}(X,P) = 0 .
+\label{eq:sq}
+\end{equation}
+
+\emph{Loss} is a beamsplitter of transmissivity $\eta$ that mixes in an independent vacuum
+mode, $\hat a\to\sqrt\eta\,\hat a + \sqrt{1-\eta}\,\hat v$. The cross term vanishes for the
+product state, so
+\begin{equation}
+V \;\to\; \eta V + (1-\eta).
+\label{eq:loss}
+\end{equation}
+\emph{Phase error.} Reading out the quadrature at angle $\delta$ from the squeezed axis,
+$\hat X_\delta = \hat X\cos\delta + \hat P\sin\delta$, gives with Eq.~\eqref{eq:sq}
+\begin{equation}
+V(\delta) = e^{-2r}\cos^2\delta + e^{2r}\sin^2\delta = \cosh 2r - \cos 2\delta\,\sinh 2r .
+\label{eq:rot}
+\end{equation}
+The anti-squeezed term is weighted by only $\sin^2\delta\approx\delta^2$, but it grows as
+$e^{2r}$. Rotation and loss commute, because the beamsplitter conserves total photon number
+and vacuum is rotation invariant, so the two can be combined in either order.
+
+\emph{Jitter average.} For $\delta\sim\mathcal N(\delta_0,\theta_{\rm rms}^2)$ the Gaussian
+characteristic function gives $\mean{\cos2\delta} = e^{-2\theta_{\rm rms}^2}\cos2\delta_0$. Since
+Eqs.~\eqref{eq:loss}--\eqref{eq:rot} are linear in $\cos2\delta$, the average passes through:
+\begin{equation}
+\mean{V} = \eta\big[\cosh2r - c\,\sinh2r\big] + 1-\eta,\quad c = e^{-2\theta_{\rm rms}^2}\cos2\delta_0 .
+\label{eq:avg}
+\end{equation}
+We take $\delta_0 = 0$ unless stated otherwise.
+
+\emph{Optimum.} Setting $\partial_r\mean{V}=0$ gives $\tanh 2r_{\rm opt} = c$. The second derivative is
+$4\eta[\cosh2r - c\sinh2r]>0$, so this is the global minimum:
+\begin{align}
+r_{\rm opt} &= \tfrac12\,\mathrm{artanh}\,c \;=\; \tfrac14\ln\coth\theta_{\rm rms}^2 \quad(\delta_0=0),
+\label{eq:ropt}\\
+V_{\min} &= \eta\sqrt{1-c^2} + 1-\eta \;\approx\; 1-\eta+2\eta\theta_{\rm rms} .
+\label{eq:vmin}
+\end{align}
+The small-angle form follows from balancing $e^{-2r}$ against $\theta_{\rm rms}^2e^{2r}$, which gives
+$e^{-2r_{\rm opt}} = \theta_{\rm rms}$. Loss enters only as an affine map $\eta f(r) + \text{const}$, so
+\emph{$r_{\rm opt}$ is independent of $\eta$}. Loss sets the floor $1-\eta$, and jitter adds about
+$2\eta\theta_{\rm rms}$ on top.
+
+\emph{Interferometer.} We use the conventional (no signal recycling, lossless arms)
+interferometer of Kimble \emph{et al.} (KLMTV)~\cite{Kimble2001}. Its input--output relation
+$b_2 = (a_2 - \mathcal{K} a_1)e^{2i\beta} + \sqrt{2\mathcal{K}}\,(h/h_{\rm SQL})e^{i\beta}$ involves
+the optomechanical coupling $\mathcal{K}(\Omega) = 2(I_0/I_{\rm SQL})\gamma^4/[\Omega^2(\gamma^2+\Omega^2)]$
+and $h_{\rm SQL} = \sqrt{8\hbar/m\Omega^2L^2}$. With $\Phi = \mathrm{arccot}\,\mathcal{K}$,
+$a_2 - \mathcal{K} a_1 = \sqrt{1+\mathcal{K}^2}\,(a_2\sin\Phi - a_1\cos\Phi)$: the detector reads the input
+quadrature at angle $-\Phi$, which rotates from the phase quadrature (shot noise, $\mathcal{K}\to0$) to
+the amplitude quadrature (radiation pressure, $\mathcal{K}\to\infty$). In the two-photon
+formalism~\cite{Caves1985}, Eq.~\eqref{eq:rot} holds sideband by sideband. For a squeeze angle
+$\lambda$ this gives KLMTV's Eq.~(46). Injection loss $\eta_{\rm inj}$ acts before the interferometer and
+readout loss $\eta_{\rm ro}$ after it, so
+\begin{equation}
+S_h = \frac{h_{\rm SQL}^2}{2\mathcal{K}}\Big\{(1+\mathcal{K}^2)\big[\eta_{\rm inj}\bar B + 1-\eta_{\rm inj}\big] + \frac{1-\eta_{\rm ro}}{\eta_{\rm ro}}\Big\},
+\label{eq:sh}
+\end{equation}
+with $\bar B = \cosh2r - e^{-2\theta_{\rm rms}^2}\cos2(\Phi+\lambda+\delta_0)\sinh2r$. Frequency-independent
+squeezing (FIS) uses $\lambda = \pi/2$. Frequency-dependent squeezing (FDS) uses an ideal filter
+with $\lambda = -\Phi(\Omega)$~\cite{Kimble2001}. Dividing by the unsqueezed spectrum ($r=0$, same
+$\eta_{\rm ro}$) gives exactly
+\begin{equation}
+\frac{S_h}{S_h^{(0)}} = \eta_{\rm eff}\bar B + 1-\eta_{\rm eff},\quad
+\eta_{\rm eff} = \frac{\eta_{\rm inj}(1+\mathcal{K}^2)}{1+\mathcal{K}^2+(1-\eta_{\rm ro})/\eta_{\rm ro}},
+\label{eq:etaeff}
+\end{equation}
+which is Eq.~\eqref{eq:avg} with $\eta\to\eta_{\rm eff}(\Omega)$. The effective efficiency runs from
+$\eta_{\rm inj}$ at low frequency, where readout vacuum is not amplified by radiation pressure, to
+$\eta=\eta_{\rm inj}\eta_{\rm ro}$ at high frequency. Equation~\eqref{eq:ropt} is therefore the optimum for FDS at
+every frequency. We split the loss evenly, $\eta_{\rm inj} = \eta_{\rm ro} = \sqrt\eta$ ($s=\LossSplit$),
+close to the budget of Ref.~\cite{Ganapathy2023}, and we bracket it with all loss at injection
+($s=1$) or at readout ($s=0$). The improvement is $10\log_{10}(S_h^{(0)}/S_h)$.
+
+\emph{Parameters.} We use KLMTV's fiducial design with aLIGO-like values: $L=\ArmLength$~m,
+$m=\TestMass$~kg, $\lambda_0=\WavelengthNm$~nm, arm half-bandwidth
+$\gamma/2\pi=\ArmPoleHz$~Hz (input-mirror $T=\MirrorT$), and $I_0=I_{\rm SQL}=\ISQLkW$~kW
+(\ArmPowerkW~kW in each arm). The noise therefore touches the SQL at $\mathcal{K}=1$, i.e.\ at
+$\KappaUnityHz$~Hz. This is a textbook interferometer, not a literal aLIGO noise budget.
+
+\emph{Implementation.} \texttt{src/theory.py} codes every formula above. Each docstring cites its
+equation. Eq.~\eqref{eq:avg} is evaluated in a cancellation-free form
+($\cosh2r - c\sinh2r = e^{-2r} + (1-c)\sinh2r$, with $1-c$ from \texttt{expm1}). Each limiting case
+($r=0$, $\eta=0$, $\theta_{\rm rms}=0$, the small-jitter expansion, numerical minimization against
+Eq.~\eqref{eq:ropt}, lossless FDS $=e^{-2r}$, FIS limits, $S_h^{(0)}\ge h_{\rm SQL}^2$, and an
+independent covariance-matrix propagation of Eq.~\eqref{eq:sh}) is a \texttt{pytest}. A single
+command, \texttt{python scripts/make\_figures.py}, regenerates every figure and every number in
+this report (random seed \Seed).
+
+% ---------------------------------------------------------------------------
+\section{Results}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig1_variance.pdf}
+\caption{Jitter-averaged readout variance, Eq.~\eqref{eq:avg}, relative to shot noise.
+(a)~$\eta=1$ for several $\theta_{\rm rms}$. Dots mark $r_{\rm opt}$ and $V_{\min}$ from
+Eqs.~\eqref{eq:ropt}--\eqref{eq:vmin}. Top axis: injected squeezing $8.686\,r$~dB.
+(b)~$\theta_{\rm rms} = \FigTheta$~mrad for several $\eta$. The optimum sits at the same $r$ for every
+$\eta$.}
+\label{fig:variance}
+\end{figure}
+
+\emph{Optimal squeezing.} Figure~\ref{fig:variance}(a) shows the trade-off. Without jitter,
+more squeezing always helps. With jitter, the anti-squeezing term eventually wins and every
+curve turns up at a finite $r_{\rm opt}$. For $\theta_{\rm rms}=\FigTheta$~mrad,
+$r_{\rm opt}=\RoptThirty$ (\InjThirty~dB injected) and the best observable reduction is
+\RedThirtyEtaOne~dB at $\eta=1$. At $\theta_{\rm rms}=10$~mrad the optimum rises to \InjTen~dB.
+Figure~\ref{fig:variance}(b) confirms that $r_{\rm opt}$ does not move with $\eta$, while the depth of
+the minimum collapses: \RedThirtyEtaNine, \RedThirtyEtaSeven\ and \RedThirtyEtaFive~dB for
+$\eta=0.9$, $0.7$, $0.5$. At $\eta=0.7$, jitter only lowers the reduction from the loss-only
+\RedZeroEtaSeven~dB [$-10\log_{10}(1-\eta)$] to \RedThirtyEtaSeven~dB: once $\eta<1$, loss
+dominates. A static offset $\delta_0$ acts like extra jitter
+[$c$ in Eq.~\eqref{eq:avg}]. For $\theta_{\rm rms}=20$~mrad, adding $\delta_0=30$~mrad lowers the optimum
+from \OffInjZero\ to \OffInjThirty~dB and the reduction from \OffRedZeroEtaOne\ to
+\OffRedThirtyEtaOne~dB at $\eta=1$. At $\eta=0.7$ the reduction only goes from
+\OffRedZeroEtaSeven\ to \OffRedThirtyEtaSeven~dB.
+
+As a consistency check (not independent validation, since those efficiencies were inferred
+with a similar model), we insert the O4 values of Ref.~\cite{Ganapathy2023}
+($\theta_{\rm rms}=\OfourHTheta$~mrad; H1: \OfourHInj~dB injected, $\eta\ge\OfourHEta$; L1: \OfourLInj~dB,
+$\eta\ge\OfourLEta$) into Eq.~\eqref{eq:avg}. The model gives \OfourHSq\ and \OfourLSq~dB of
+squeezing against the measured \OfourHSqMeas\ and \OfourLSqMeas~dB, and \OfourHAnti\ and
+\OfourLAnti~dB of anti-squeezing against \OfourHAntiMeas\ and \OfourLAntiMeas~dB.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig2_strain.pdf}
+\caption{(a)~Quantum strain noise of the model interferometer with $r=\FigR$, no squeezing
+(black), FIS (orange) and FDS (blue). Dashed: lossless and jitter-free. Solid:
+$\eta=\FigEta$, $\theta_{\rm rms}=\FigTheta$~mrad, $\eta_{\rm inj}=\eta_{\rm ro}=\sqrt\eta$. Dotted: $h_{\rm SQL}$.
+(b)~Improvement over the unsqueezed detector with the same readout loss. Bands: all loss at
+readout ($s=0$, upper edge for FDS) to all at injection ($s=1$).}
+\label{fig:strain}
+\end{figure}
+
+\emph{Strain sensitivity.} Figure~\ref{fig:strain} uses $r = r_{\rm opt}(\FigTheta~\text{mrad})$. With
+FIS the improvement is positive only above \FisCross~Hz. Below it, the squeezed phase quadrature
+becomes the anti-squeezed amplitude quadrature in the radiation-pressure band, and the noise
+\emph{rises}: the improvement is $\FisTen$~dB at $10$~Hz for $\eta=\FigEta$. By
+Eq.~\eqref{eq:etaeff} the crossover is where $\bar B=1$, a condition that does not involve
+$\eta_{\rm eff}$, so it is independent of both $\eta$ and $s$ and
+only $\theta_{\rm rms}$ moves it. Across \FisCrossCases\ $(\eta,s)$ combinations it varies by only $\FisCrossSpread$~Hz,
+$(\eta,s)$ combinations, and it shifts from \FisCrossZero~Hz at $\theta_{\rm rms}=0$ to \FisCross~Hz at
+\FigTheta~mrad. FDS rotates the squeeze angle with $\Phi$ and gains at all frequencies:
+\FdsTen~dB at $10$~Hz, \FdsHundred~dB at $100$~Hz and \FdsKilo~dB at $1$~kHz. The
+high-frequency value equals the single-mode \RedThirtyEtaSeven~dB, as Eq.~\eqref{eq:etaeff}
+requires. The FDS gain is larger at low frequency because readout loss drops out there
+($\eta_{\rm eff}\to\eta_{\rm inj}$). This is also where the loss split matters: at $10$~Hz, moving all the
+loss from readout to injection changes the FDS improvement by \SpreadFdsTen~dB (\FdsTenSzero\
+to \FdsTenSone~dB) and the FIS improvement by \SpreadFisTen~dB. Above $\sim\KappaUnityHz$~Hz the split is
+irrelevant.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig3_montecarlo.pdf}
+\caption{Monte Carlo check ($\McSamples$ samples per point, seed \Seed). (a)~Sampled variance
+$\hat V$ (points, $\pm1\hat\sigma$) and Eq.~\eqref{eq:avg} (lines). (b)~Relative deviation.
+(c)~Normalized residuals over all \McPoints\ grid points ($61\ r\times4\ \eta\times5\ \theta_{\rm rms}$)
+against $\mathcal N(0,1)$.}
+\label{fig:mc}
+\end{figure}
+
+\emph{Check: Monte Carlo against the analytic variance.} Squeezed vacuum, vacuum,
+beamsplitters and rotations are Gaussian, so their Wigner functions are positive Gaussians
+that can be sampled directly. At each grid point we draw $X\sim\mathcal N(0,e^{-2r})$ and
+$P\sim\mathcal N(0,e^{2r})$, mix in vacuum samples with weights $\sqrt\eta$ and $\sqrt{1-\eta}$, draw
+$\delta\sim\mathcal N(0,\theta_{\rm rms}^2)$, and form $Y = X'\cos\delta + P'\sin\delta$. None of
+Eqs.~\eqref{eq:loss}--\eqref{eq:avg} is used. Because $Y$ is a Gaussian mixture with heavy tails,
+the standard error comes from the sample fourth moment, $\hat\sigma^2 = (\hat\mu_4-\hat V^2)/N$,
+and not from the Gaussian $V\sqrt{2/N}$, which would underestimate it.
+Every point has its own random stream, so the residuals are independent.
+Figure~\ref{fig:mc} shows the result. The largest $|z|$ is \McMaxZ\ (limit \McMaxZLimit, chosen so
+a false alarm over \McPoints\ points is unlikely). The mean of $z$ is $\McMeanZ$ (limit
+$\pm\McMeanZLimit$), and its standard deviation is \McStdZ\ (limit $1\pm\McStdZLimit$). The largest
+relative deviation is \McRelDev\%, consistent with $\hat\sigma/V\le\McRelErr\%$.
+
+\emph{What the check establishes:} the algebra leading to Eq.~\eqref{eq:avg} is correct, and so
+is its implementation. That includes the vanishing cross terms, the commuting of loss and
+rotation, and the Gaussian average. \emph{What it does not test:} the physical model itself,
+because both methods assume Gaussian states, beamsplitter loss and Gaussian jitter. It also
+does not test $r_{\rm opt}$ beyond the $\pm0.025$ grid resolution in $r$ (a separate test minimizes
+numerically to $10^{-4}$), or the interferometer formula Eq.~\eqref{eq:sh}, which is checked
+instead against an independent covariance-matrix propagation and its analytic limits.
+
+% ---------------------------------------------------------------------------
+\section{Conclusion and limitations}
+
+Yes, there is an optimal squeeze factor. Phase jitter alone sets it,
+$r_{\rm opt} = \tfrac14\ln\coth\theta_{\rm rms}^2$ ($e^{2r_{\rm opt}}\approx1/\theta_{\rm rms}$), and loss does not move it. Loss and
+jitter then set two separate floors, $V_{\min}\approx1-\eta+2\eta\theta_{\rm rms}$, so the observable
+reduction is capped at about $-10\log_{10}(1-\eta+2\eta\theta_{\rm rms})$~dB however strong the squeezer
+is. For realistic $\eta\approx0.7$, loss, not jitter, is the binding constraint, and reducing loss
+pays more than adding squeezing. In the interferometer, frequency-independent squeezing
+degrades sensitivity below \FisCross~Hz whatever the loss. With an ideal filter the single-mode
+optimum applies at every frequency, with efficiency $\eta_{\rm eff}(\Omega)$.
+
+\emph{Main limitation.} Losses are pure beamsplitter losses and the jitter is Gaussian and
+frequency independent. Real mode mismatch is not pure loss: it can couple anti-squeezed noise
+back in with a phase- and frequency-dependent weight~\cite{McCuller2021}. Within the model class,
+Eqs.~\eqref{eq:ropt}--\eqref{eq:vmin} with $\eta\to\eta_{\rm eff}$ are therefore an \emph{upper bound} on
+the benefit, and mismatch effects lie outside it. Also neglected: filter-cavity loss and detuning,
+which degrade FDS at low frequency~\cite{Kwee2014}; signal recycling~\cite{Buonanno2001};
+readout-angle phase noise as a separate term (folded into $\theta_{\rm rms}$, which overstates it below
+\KappaUnityHz~Hz); frequency-dependent loss; and all classical noise. The squeezer output is taken
+as pure, with OPO internal loss absorbed into $\eta_{\rm inj}$~\cite{Collett1984}, and its bandwidth is
+assumed to exceed the detection band. Our exact Gaussian average differs from the fixed-angle form
+common in LIGO papers~\cite{Oelker2016} by a relative $\tfrac23\theta_{\rm rms}^2$ in the anti-squeezing
+weight.
+
+\emph{Contributions.} [TODO: one sentence per author, matching the README.]
+
+\begin{acknowledgments}
+[TODO: AI-assistance statement, e.g.\ which parts of the code, derivation checks and text were
+drafted with an AI assistant, and how they were verified.]
+\end{acknowledgments}
+
+\bibliography{refs}
+
+\end{document}
