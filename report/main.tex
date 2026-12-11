@@ -1,4 +1,4 @@
-\documentclass[reprint,aps,prd,amsmath,amssymb,nofootinbib,superscriptaddress,floatfix]{revtex4-2}
+\documentclass[reprint,aps,prd,amsmath,amssymb,nofootinbib,superscriptaddress]{revtex4-2}
 
 \usepackage{graphicx}
 \usepackage{bm}
@@ -140,6 +140,16 @@ every frequency. We split the loss evenly, $\eta_{\rm inj} = \eta_{\rm ro} = \sq
 close to the budget of Ref.~\cite{Ganapathy2023}, and we bracket it with all loss at injection
 ($s=1$) or at readout ($s=0$). The improvement is $10\log_{10}(S_h^{(0)}/S_h)$.
 
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig1_variance.pdf}
+\caption{Jitter-averaged readout variance, Eq.~\eqref{eq:avg}, relative to shot noise.
+(a)~$\eta=1$ for several $\theta_{\rm rms}$. Dots mark $r_{\rm opt}$ and $V_{\min}$ from
+Eqs.~\eqref{eq:ropt}--\eqref{eq:vmin}. Top axis: injected squeezing $8.686\,r$~dB.
+(b)~$\theta_{\rm rms} = \FigTheta$~mrad for several $\eta$. The optimum sits at the same $r$ for every
+$\eta$.}
+\label{fig:variance}
+\end{figure}
+
 \emph{Parameters.} We use KLMTV's fiducial design with aLIGO-like values: $L=\ArmLength$~m,
 $m=\TestMass$~kg, $\lambda_0=\WavelengthNm$~nm, arm half-bandwidth
 $\gamma/2\pi=\ArmPoleHz$~Hz (input-mirror $T=\MirrorT$), and $I_0=I_{\rm SQL}=\ISQLkW$~kW
@@ -155,18 +165,18 @@ independent covariance-matrix propagation of Eq.~\eqref{eq:sh}) is a \texttt{pyt
 command, \texttt{python scripts/make\_figures.py}, regenerates every figure and every number in
 this report (random seed \Seed).
 
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig2_strain.pdf}
+\caption{(a)~Quantum strain noise of the model interferometer with $r=\FigR$, no squeezing
+(black), FIS (orange) and FDS (blue). Dashed: lossless and jitter-free. Solid:
+$\eta=\FigEta$, $\theta_{\rm rms}=\FigTheta$~mrad, $\eta_{\rm inj}=\eta_{\rm ro}=\sqrt\eta$. Dotted: $h_{\rm SQL}$.
+(b)~Improvement over the unsqueezed detector with the same readout loss. Bands: all loss at
+readout ($s=0$, upper edge for FDS) to all at injection ($s=1$).}
+\label{fig:strain}
+\end{figure}
+
 % ---------------------------------------------------------------------------
 \section{Results}
-
-\begin{figure}[t]
-\includegraphics[width=\columnwidth]{fig1_variance.pdf}
-\caption{Jitter-averaged readout variance, Eq.~\eqref{eq:avg}, relative to shot noise.
-(a)~$\eta=1$ for several $\theta_{\rm rms}$. Dots mark $r_{\rm opt}$ and $V_{\min}$ from
-Eqs.~\eqref{eq:ropt}--\eqref{eq:vmin}. Top axis: injected squeezing $8.686\,r$~dB.
-(b)~$\theta_{\rm rms} = \FigTheta$~mrad for several $\eta$. The optimum sits at the same $r$ for every
-$\eta$.}
-\label{fig:variance}
-\end{figure}
 
 \emph{Optimal squeezing.} Figure~\ref{fig:variance}(a) shows the trade-off. Without jitter,
 more squeezing always helps. With jitter, the anti-squeezing term eventually wins and every
@@ -189,16 +199,6 @@ with a similar model), we insert the O4 values of Ref.~\cite{Ganapathy2023}
 $\eta\ge\OfourLEta$) into Eq.~\eqref{eq:avg}. The model gives \OfourHSq\ and \OfourLSq~dB of
 squeezing against the measured \OfourHSqMeas\ and \OfourLSqMeas~dB, and \OfourHAnti\ and
 \OfourLAnti~dB of anti-squeezing against \OfourHAntiMeas\ and \OfourLAntiMeas~dB.
-
-\begin{figure}[t]
-\includegraphics[width=\columnwidth]{fig2_strain.pdf}
-\caption{(a)~Quantum strain noise of the model interferometer with $r=\FigR$, no squeezing
-(black), FIS (orange) and FDS (blue). Dashed: lossless and jitter-free. Solid:
-$\eta=\FigEta$, $\theta_{\rm rms}=\FigTheta$~mrad, $\eta_{\rm inj}=\eta_{\rm ro}=\sqrt\eta$. Dotted: $h_{\rm SQL}$.
-(b)~Improvement over the unsqueezed detector with the same readout loss. Bands: all loss at
-readout ($s=0$, upper edge for FDS) to all at injection ($s=1$).}
-\label{fig:strain}
-\end{figure}
 
 \emph{Strain sensitivity.} Figure~\ref{fig:strain} uses $r = r_{\rm opt}(\FigTheta~\text{mrad})$. With
 FIS the improvement is positive only above \FisCross~Hz. Below it, the squeezed phase quadrature
