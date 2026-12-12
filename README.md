@@ -179,6 +179,7 @@ tests/                  pytest suite (limiting cases and Monte Carlo agreement)
 figures/                Generated figures (PDF)
 results/summary.json    Generated numbers quoted in the report
 report/
+  main.pdf              The report (4 pages, built from main.tex)
   main.tex              REVTeX 4.2 report source
   numbers.tex           Generated LaTeX macros (do not edit)
   refs.bib              Bibliography
@@ -195,4 +196,4 @@ pytest.ini              pytest configuration (test path, slow marker)
 
 ## AI assistance
 
-Claude Opus 5.5 was used to assist with math verification, code development and verification, and report drafting
+Claude Opus 5.5 was used to assist with math verification, code development and verification, and report drafting.
