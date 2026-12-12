@@ -190,9 +190,9 @@ pytest.ini              pytest configuration (test path, slow marker)
 
 ## Contributions
 
-- **[Author 1 name]:** [contribution]
-- **[Author 2 name]:** [contribution]
+- **Cameron Kranz:** Derivations for equation functions used in code and finalized report.
+- **Amr Bekhit:** Developed code and drafted report.
 
 ## AI assistance
 
-[Describe which AI tools were used, for what, and how their output was checked.]
+Claude Opus 5.5 was used to assist with math verification, code development and verification, and report drafting
