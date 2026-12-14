@@ -252,18 +252,18 @@ instead against an independent covariance-matrix propagation and its analytic li
 % ---------------------------------------------------------------------------
 \section{Conclusion and limitations}
 
-Yes, there is an optimal squeeze factor. Phase jitter alone sets it,
-$r_{\rm opt} = \tfrac14\ln\coth\theta_{\rm rms}^2$ ($e^{2r_{\rm opt}}\approx1/\theta_{\rm rms}$), and loss does not move it. Loss and
-jitter then set two separate floors, $V_{\min}\approx1-\eta+2\eta\theta_{\rm rms}$, so the observable
-reduction is capped at about $-10\log_{10}(1-\eta+2\eta\theta_{\rm rms})$~dB however strong the squeezer
-is. For realistic $\eta\approx0.7$, loss, not jitter, is the binding constraint, and reducing loss
-pays more than adding squeezing. In the interferometer, frequency-independent squeezing
-degrades sensitivity below \FisCross~Hz whatever the loss. With an ideal filter the single-mode
-optimum applies at every frequency, with efficiency $\eta_{\rm eff}(\Omega)$.
+In conclusion, there is an optimal squeeze factor. Phase jitter sets it with
+$r_{\rm opt} = \tfrac14\ln\coth\theta_{\rm rms}^2$ ($e^{2r_{\rm opt}}\approx1/\theta_{\rm rms}$), and loss does not change it. Loss and
+jitter then set two floors, $V_{\min}\approx1-\eta+2\eta\theta_{\rm rms}$, so the
+reduction is maxed at about $-10\log_{10}(1-\eta+2\eta\theta_{\rm rms})$~dB per how strong the squeezer
+is. For a realistic $\eta\approx0.7$, loss is the main constraint, and reducing loss
+gives more than adding squeezing. In the interferometer, frequency-independent squeezing
+degrades sensitivity below \FisCross~Hz no matter the loss. With an ideal filter, the single-mode
+optimum works at every frequency, with efficiency $\eta_{\rm eff}(\Omega)$.
 
-\emph{Main limitation.} Losses are pure beamsplitter losses and the jitter is Gaussian and
+\emph{Main limitation.} Losses are only from beamsplitter losses and the jitter is Gaussian and
 frequency independent. Real mode mismatch is not pure loss: it can couple anti-squeezed noise
-back in with a phase- and frequency-dependent weight~\cite{McCuller2021}. Within the model class,
+back in with a phase and frequency dependent weight~\cite{McCuller2021}. Within the model class,
 Eqs.~\eqref{eq:ropt}--\eqref{eq:vmin} with $\eta\to\eta_{\rm eff}$ are therefore an \emph{upper bound} on
 the benefit, and mismatch effects lie outside it. Also neglected: filter-cavity loss and detuning,
 which degrade FDS at low frequency~\cite{Kwee2014}; signal recycling~\cite{Buonanno2001};
